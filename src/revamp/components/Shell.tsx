@@ -8,18 +8,27 @@ import SiteFooter from './SiteFooter'
 import SiteHeader from './SiteHeader'
 import WhatsAppPill from './WhatsAppPill'
 
-/** What surrounds every full page of this design. */
-export default function Shell({ current, children }: { current?: string; children: ReactNode }) {
+interface ShellProps {
+  /** Label of the menu entry the page belongs to. */
+  current?: string
+  className?: string
+  /** Profiles end in their own small print instead. */
+  hasFooter?: boolean
+  children: ReactNode
+}
+
+/** What surrounds every page of this design. */
+export default function Shell({ current, className = '', hasFooter = true, children }: ShellProps) {
   useScrollToLocation()
   useBodyClass('rv-body')
   return (
-    <div className="rv">
+    <div className={`rv ${className}`}>
       <Seo />
       <Toaster />
       <SiteHeader current={current} />
       <main>{children}</main>
-      <SiteFooter />
-      <WhatsAppPill />
+      {hasFooter && <SiteFooter />}
+      {hasFooter && <WhatsAppPill />}
     </div>
   )
 }
