@@ -22,10 +22,12 @@ import SiteLink from '@/shared/SiteLink'
 type Review = (typeof reviews.rows)[number][number]
 
 const papers = ['white', 'yellow', 'blue']
+/** Width of one card plus its share of rope, in pixels. Matches `--card` in revamp.css. */
+const CARD = 366
 
 interface ClotheslineProps {
   items: Review[]
-  /** Drift in cards per second; the sign sets the direction. */
+  /** Drift in pixels per second; the sign sets the direction. */
   drift: number
   sway: MotionValue<number>
 }
@@ -33,17 +35,15 @@ interface ClotheslineProps {
 /** Reviews pegged to a washing line. It drifts on its own, stops under the pointer, and can be dragged. */
 function Clothesline({ items, drift, sway }: ClotheslineProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const trackRef = useRef<HTMLDivElement>(null)
   const isVisible = useInView(ref)
   const isCalm = useReducedMotion() ?? false
   const [isHeld, setIsHeld] = useState(false)
-  // Counted in rounds. The track holds the cards twice, so one round is half its width, whatever the card size.
-  const offset = useMotionValue(drift > 0 ? -0.5 : 0)
-  const x = useTransform(offset, (rounds) => `${wrap(-1, 0, rounds) * 50}%`)
+  const loop = items.length * CARD
+  const offset = useMotionValue(drift > 0 ? -loop / 2 : 0)
+  const x = useTransform(offset, (value) => wrap(-loop, 0, value))
 
   useAnimationFrame((_, delta) => {
-    if (!isVisible || isHeld || isCalm) return
-    offset.set(offset.get() + (drift * Math.min(delta, 50)) / 1000 / items.length)
+    if (isVisible && !isHeld && !isCalm) offset.set(offset.get() + (drift * Math.min(delta, 50)) / 1000)
   })
 
   return (
@@ -52,11 +52,9 @@ function Clothesline({ items, drift, sway }: ClotheslineProps) {
       className="rv-line"
       onPointerEnter={(event) => event.pointerType === 'mouse' && setIsHeld(true)}
       onPointerLeave={() => setIsHeld(false)}
-      onPan={(_, info) =>
-        offset.set(offset.get() + info.delta.x / ((trackRef.current?.offsetWidth ?? 1) / 2))
-      }
+      onPan={(_, info) => offset.set(offset.get() + info.delta.x)}
     >
-      <motion.div ref={trackRef} className="rv-line-track" style={{ x }}>
+      <motion.div className="rv-line-track" style={{ x }}>
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1}>
             {items.map((review, index) => (
@@ -108,8 +106,8 @@ export default function Reviews() {
           </SiteLink>
         </div>
       </div>
-      <Clothesline items={reviews.rows[0]} drift={-0.07} sway={sway} />
-      <Clothesline items={reviews.rows[1]} drift={0.055} sway={sway} />
+      <Clothesline items={reviews.rows[0]} drift={-26} sway={sway} />
+      <Clothesline items={reviews.rows[1]} drift={20} sway={sway} />
     </section>
   )
 }

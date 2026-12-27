@@ -48,7 +48,7 @@ function Portrait({ therapist, nextSlot }: { therapist: TherapistProfile; nextSl
       <div>
         <h3>
           {therapist.full_name}
-          <BadgeCheck size="1.375rem" strokeWidth={1.8} aria-label="Verified Psychologist" />
+          <BadgeCheck size={22} strokeWidth={1.8} aria-label="Verified Psychologist" />
         </h3>
         <p className="rv-hand">{therapist.title}</p>
         <p className="rv-portrait-years">
@@ -56,7 +56,7 @@ function Portrait({ therapist, nextSlot }: { therapist: TherapistProfile; nextSl
           <b>{getSessionCount(therapist, card.sessions)}</b>
         </p>
         <p className="rv-portrait-line">
-          <Languages size="1.125rem" />
+          <Languages size={18} />
           {therapist.languages.join(' • ')}
         </p>
         <ul className="rv-specialties">
@@ -67,11 +67,11 @@ function Portrait({ therapist, nextSlot }: { therapist: TherapistProfile; nextSl
         </ul>
         <p className="rv-resident-bio">{therapist.short_bio}</p>
         <p className="rv-portrait-line">
-          <CalendarDays size="1.125rem" />
+          <CalendarDays size={18} />
           <b>{nextSlot?.label ?? card.noSlot}</b>
         </p>
         <p className="rv-portrait-line">
-          <ShieldCheck size="1.125rem" />
+          <ShieldCheck size={18} />
           {card.privacy}
         </p>
         <div className="rv-actions">

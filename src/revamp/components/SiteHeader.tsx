@@ -56,7 +56,7 @@ export default function SiteHeader({ current = 'Home' }: SiteHeaderProps) {
         </Button>
         <Sheet>
           <SheetTrigger className="rv-menu-button" aria-label="Menu">
-            <Menu size="1.625rem" strokeWidth={1.8} />
+            <Menu size={26} strokeWidth={1.8} />
           </SheetTrigger>
           <SheetContent side="top" className="rv rv-sheet">
             <SheetTitle className="sr-only">Menu</SheetTitle>

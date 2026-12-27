@@ -17,12 +17,16 @@ export default function Stories() {
     setPlaying(null)
   }
 
-  // On touch layouts the list scrolls sideways, and the story it has reached is the active one.
+  // On touch layouts the list scrolls sideways, and the centred story is the active one.
   const handleScroll = () => {
     const list = listRef.current
-    const distance = list ? list.scrollWidth - list.clientWidth : 0
-    if (!list || distance <= 1) return
-    show(Math.round((list.scrollLeft / distance) * (stories.items.length - 1)))
+    if (!list || list.scrollWidth <= list.clientWidth + 1) return
+    const middle = list.scrollLeft + list.clientWidth / 2
+    const distances = [...list.children].map((child) => {
+      const card = child as HTMLElement
+      return Math.abs(card.offsetLeft - list.offsetLeft + card.offsetWidth / 2 - middle)
+    })
+    show(distances.indexOf(Math.min(...distances)))
   }
 
   return (
@@ -71,7 +75,7 @@ export default function Stories() {
                     }}
                   >
                     <span>
-                      <Play size="1.625rem" fill="currentColor" strokeWidth={0} />
+                      <Play size={26} fill="currentColor" strokeWidth={0} />
                     </span>
                   </button>
                 </>
