@@ -25,7 +25,7 @@
   display: grid;
   /* The first column ends where the logo starts. */
   grid-template-columns:
-    max(var(--gutter), (100vw - 1320px) / 2 + var(--gutter)) minmax(0, 1fr)
+    var(--start) minmax(0, 1fr)
     clamp(28px, 4.4vw, 72px) minmax(0, 46vw);
   align-items: center;
   min-height: min(100svh, 940px);
@@ -198,8 +198,8 @@
 }
 .rv-facts {
   display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr) minmax(0, 1.5fr);
-  gap: 32px clamp(32px, 5vw, 80px);
+  grid-template-columns: repeat(4, minmax(min-content, 1fr));
+  gap: 32px 28px;
   padding-top: clamp(48px, 5vw, 76px);
   dd {
     font-family: var(--serif);
@@ -228,8 +228,8 @@
 .rv-talk {
   position: relative;
   max-width: 1500px;
-  margin: clamp(56px, 6vw, 96px) auto 0;
-  padding: clamp(64px, 7vw, 112px) max(var(--gutter), min((100vw - 1320px) / 2, 90px) + var(--gutter))
+  margin: calc(var(--gap) * 0.7) auto 0;
+  padding: clamp(64px, 7vw, 112px) max(var(--gutter), min((100% - 1320px) / 2, 90px) + var(--gutter))
     clamp(76px, 8vw, 128px);
   color: var(--milk);
   background: var(--night) 70% 20% / cover;
@@ -246,12 +246,8 @@
   li {
     font-size: clamp(25px, 2.7vw, 40px);
     line-height: 1.15;
-    &:nth-child(3n + 2) {
-      translate: 0 16px;
-    }
     &:nth-child(4n + 3) {
       color: #ffe1a1;
-      translate: 0 -8px;
     }
   }
 }
@@ -306,7 +302,7 @@
 
 .rv-wall {
   position: relative;
-  margin-top: calc(var(--gap) + var(--edge) * 0.6);
+  margin-top: calc(var(--gap) * 0.7 + var(--edge));
   padding: clamp(24px, 3vw, 44px) 0 clamp(150px, 15vw, 224px);
   background:
     url('./assets/floor.webp') 0 100% / auto 48px repeat-x,
@@ -436,8 +432,8 @@
 }
 .rv-questions {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 32px clamp(32px, 6vw, 100px);
+  grid-template-columns: var(--columns);
+  gap: 32px var(--columns-gap);
   scroll-margin-top: calc(24px - var(--gap) * 0.4);
   .rv-lead {
     margin-top: 10px;
@@ -473,13 +469,13 @@
 }
 .rv-therapy-benefits {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 32px clamp(32px, 6vw, 100px);
+  grid-template-columns: var(--columns);
+  gap: 32px var(--columns-gap);
   ul {
     display: grid;
     grid-template-columns: 1fr 1fr;
     column-gap: 40px;
-    align-self: center;
+    align-self: start;
   }
   li {
     padding-block: 18px 14px;
@@ -491,6 +487,11 @@
 }
 
 /* ---------- The end of the page ---------- */
+
+/* Here the river follows a plain page, not another painting it could overlap. */
+.rv-profile .rv-app {
+  margin-top: calc(var(--gap) * 0.55);
+}
 
 .rv-end-notes {
   padding-block: 28px 48px;

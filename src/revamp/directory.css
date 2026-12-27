@@ -287,7 +287,7 @@
 .rv-consulting {
   display: grid;
   grid-template-columns:
-    max(var(--gutter), (100vw - 1320px) / 2 + var(--gutter)) minmax(0, 1fr)
+    var(--start) minmax(0, 1fr)
     clamp(28px, 4vw, 64px) minmax(0, 50vw);
   align-items: center;
   padding-top: 80px;
@@ -333,7 +333,7 @@
   }
 }
 .rv-portraits {
-  margin-top: calc(var(--edge) + 40px);
+  margin-top: calc(var(--gap) * 0.4 + var(--edge));
   .rv-wrap > ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -421,9 +421,9 @@
 
 .rv-guide-intro {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: var(--columns);
   align-items: center;
-  gap: 56px clamp(36px, 5.6vw, 92px);
+  gap: 56px var(--columns-gap);
   .rv-painting img {
     height: auto;
     aspect-ratio: 1.36;
@@ -505,7 +505,7 @@
 .rv-reading {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  gap: 56px clamp(36px, 5.6vw, 92px);
+  gap: 56px var(--columns-gap);
   .rv-h2 {
     font-size: clamp(30px, 2.9vw, 42px);
   }
