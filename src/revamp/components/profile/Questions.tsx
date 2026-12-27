@@ -4,14 +4,16 @@ import Heading from '../Heading'
 
 interface QuestionsProps {
   copy: { title: string; text?: string; items: Question[] }
+  /** Anchor for links to this section. */
+  id?: string
   /** The open question, when the page needs to open one itself. */
   open?: string
   onOpenChange?: (question: string) => void
 }
 
-export default function Questions({ copy, open, onOpenChange }: QuestionsProps) {
+export default function Questions({ copy, id, open, onOpenChange }: QuestionsProps) {
   return (
-    <section id="therapy-faq" className="rv-section rv-wrap rv-questions">
+    <section id={id} className="rv-section rv-wrap rv-questions">
       <div>
         <Heading>{copy.title}</Heading>
         {copy.text && <p className="rv-lead">{copy.text}</p>}

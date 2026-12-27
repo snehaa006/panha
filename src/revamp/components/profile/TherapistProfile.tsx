@@ -139,7 +139,7 @@ export default function TherapistProfile({ profile }: { profile: Therapist }) {
         </li>
       </GalleryWall>
 
-      <Questions copy={copy.faq} open={openQuestion} onOpenChange={setOpenQuestion} />
+      <Questions id="therapy-faq" copy={copy.faq} open={openQuestion} onOpenChange={setOpenQuestion} />
 
       <section className="rv-section rv-wrap rv-therapy-benefits">
         <div>
