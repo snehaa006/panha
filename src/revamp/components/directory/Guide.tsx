@@ -16,7 +16,7 @@ export default function Guide({ copy, picture }: { copy: GuideCopy; picture: str
         <div>
           <Heading>{guide.title}</Heading>
           <p className="rv-guide-badge">
-            <BadgeCheck size={22} strokeWidth={1.8} />
+            <BadgeCheck size="1.375rem" strokeWidth={1.8} />
             {guide.badge}
           </p>
           <p>{guide.text}</p>

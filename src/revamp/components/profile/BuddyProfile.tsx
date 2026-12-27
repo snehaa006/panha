@@ -21,15 +21,15 @@ export default function BuddyProfile({ profile }: { profile: Buddy }) {
       <Arrival copy={copy}>
         <ul className="rv-arrival-facts">
           <li>
-            <Languages size={19} />
+            <Languages size="1.1875rem" />
             {copy.languages}
           </li>
           <li>
-            <Sparkles size={19} />
+            <Sparkles size="1.1875rem" />
             {copy.offer}
           </li>
           <li>
-            <Lock size={19} />
+            <Lock size="1.1875rem" />
             {copy.privacy}
           </li>
         </ul>

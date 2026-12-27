@@ -30,7 +30,7 @@ export default function Arrival({ copy, children }: ArrivalProps) {
             <span className="rv-live">{copy.status}</span> <span>{copy.statusNote}</span>
           </p>
           <button type="button" className="rv-share" title={share.title} onClick={shareLink}>
-            {isCopied ? <Check size={17} /> : <Share2 size={17} />}
+            {isCopied ? <Check size="1.0625rem" /> : <Share2 size="1.0625rem" />}
             <span aria-live="polite">{isCopied ? share.done : share.label}</span>
           </button>
         </div>
@@ -48,7 +48,7 @@ export default function Arrival({ copy, children }: ArrivalProps) {
             <img className="rv-shutter rv-shutter-right" src={art('shutter-right-big')} alt="" />
           </div>
           <p>
-            <BadgeCheck size={22} strokeWidth={1.8} />
+            <BadgeCheck size="1.375rem" strokeWidth={1.8} />
             {copy.verified}
           </p>
         </div>
